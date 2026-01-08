@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropical Dreams Tours - Reservas</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="28" fill="#FF6B35"/>
+                        <path d="M30 15 L25 25 L15 27 L23 34 L21 44 L30 39 L39 44 L37 34 L45 27 L35 25 Z" fill="#FFF"/>
+                        <circle cx="30" cy="30" r="8" fill="#FF6B35"/>
+                    </svg>
+                </div>
+                <h1>Tropical Dreams Tours</h1>
+            </div>
+            <p class="tagline">Tu viaje perfecto comienza aquí</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="reservation-section">
+            <h2>Formulario de Reserva</h2>
+            <form id="reservationForm">
+                <!-- Información del Cliente -->
+                <section class="form-section">
+                    <h3>Datos del Cliente</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+507 1234-5678" pattern="\+507\s?\d{4}[\s-]?\d{4}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="documento">N° de Documento</label>
+                            <input type="text" id="documento" name="documento">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tipo de Viaje -->
+                <section class="form-section">
+                    <h3>Detalles del Viaje</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="destino">Destino *</label>
+                            <select id="destino" name="destino" required>
+                                <option value="">Seleccione un destino</option>
+                                <option value="cancun">Cancún, México</option>
+                                <option value="maldives">Maldivas</option>
+                                <option value="bali">Bali, Indonesia</option>
+                                <option value="santorini">Santorini, Grecia</option>
+                                <option value="miami">Miami, USA</option>
+                                <option value="paris">París, Francia</option>
+                                <option value="tokyo">Tokio, Japón</option>
+                                <option value="dubai">Dubái, Emiratos Árabes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="personas">Número de Personas *</label>
+                            <input type="number" id="personas" name="personas" min="1" max="20" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaSalida">Fecha de Salida *</label>
+                            <input type="date" id="fechaSalida" name="fechaSalida" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaRegreso">Fecha de Regreso *</label>
+                            <input type="date" id="fechaRegreso" name="fechaRegreso" required>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tipo de Hospedaje -->
+                <section class="form-section">
+                    <h3>Tipo de Hospedaje</h3>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="hospedaje" value="economico" checked>
+                            <div class="radio-content">
+                                <span class="radio-title">Económico</span>
+                                <span class="radio-desc">Hoteles 2-3 estrellas</span>
+                                <span class="radio-price">Desde $50/noche</span>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="hospedaje" value="turista">
+                            <div class="radio-content">
+                                <span class="radio-title">Turista</span>
+                                <span class="radio-desc">Hoteles 3-4 estrellas</span>
+                                <span class="radio-price">Desde $100/noche</span>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="hospedaje" value="primera">
+                            <div class="radio-content">
+                                <span class="radio-title">Primera Clase</span>
+                                <span class="radio-desc">Hoteles 4-5 estrellas</span>
+                                <span class="radio-price">Desde $200/noche</span>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="hospedaje" value="lujo">
+                            <div class="radio-content">
+                                <span class="radio-title">Lujo</span>
+                                <span class="radio-desc">Resorts 5 estrellas</span>
+                                <span class="radio-price">Desde $400/noche</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Transporte -->
+                <section class="form-section">
+                    <h3>Transporte</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="transporte" value="aereo" checked>
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Vuelo Aéreo</span>
+                                <span class="checkbox-desc">Incluye ida y vuelta</span>
+                                <span class="checkbox-price">+$300/persona</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="transporte" value="terrestre">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Transporte Terrestre</span>
+                                <span class="checkbox-desc">Traslados aeropuerto-hotel</span>
+                                <span class="checkbox-price">+$50/persona</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="transporte" value="renta">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Renta de Auto</span>
+                                <span class="checkbox-desc">Auto económico para el viaje</span>
+                                <span class="checkbox-price">+$80/día</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Servicios Adicionales -->
+                <section class="form-section">
+                    <h3>Servicios Adicionales</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="servicios" value="seguro">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Seguro de Viaje</span>
+                                <span class="checkbox-desc">Cobertura médica y equipaje</span>
+                                <span class="checkbox-price">+$50/persona</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="servicios" value="excursiones">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Paquete de Excursiones</span>
+                                <span class="checkbox-desc">3 excursiones guiadas</span>
+                                <span class="checkbox-price">+$150/persona</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="servicios" value="desayuno">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Desayuno Incluido</span>
+                                <span class="checkbox-desc">Desayuno buffet diario</span>
+                                <span class="checkbox-price">+$30/persona/día</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="servicios" value="wifi">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">WiFi Internacional</span>
+                                <span class="checkbox-desc">Internet ilimitado durante el viaje</span>
+                                <span class="checkbox-price">+$25/persona</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="servicios" value="guia">
+                            <div class="checkbox-content">
+                                <span class="checkbox-title">Guía Turístico</span>
+                                <span class="checkbox-desc">Guía profesional durante todo el viaje</span>
+                                <span class="checkbox-price">+$200/grupo</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Observaciones -->
+                <section class="form-section">
+                    <h3>Observaciones o Requisitos Especiales</h3>
+                    <div class="form-group">
+                        <textarea id="observaciones" name="observaciones" rows="4" placeholder="Cuéntanos sobre requisitos especiales, restricciones dietéticas, preferencias, etc."></textarea>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-submit">Generar Cotización</button>
+            </form>
+        </div>
+
+        <!-- Sección de Cotización -->
+        <div id="cotizacionSection" class="cotizacion-section" style="display: none;">
+            <h2>Cotización Generada</h2>
+            <div id="cotizacionContent" class="cotizacion-content">
+                <!-- Contenido generado dinámicamente -->
+            </div>
+            <div class="cotizacion-actions">
+                <button id="btnImprimir" class="btn-imprimir">Imprimir PDF</button>
+                <button id="btnNuevaReserva" class="btn-nueva">Nueva Reserva</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="currentYear">2024</span> Tropical Dreams Tours. Todos los derechos reservados.</p>
+            <p>Contacto: info@tropicaldreams.com | Tel: +507 6734-9678</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
